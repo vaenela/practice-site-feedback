@@ -9,34 +9,39 @@
   <body>
     <main>
       <header class="top">
-        <span class="tag">ИнфоДон / Практика 03</span
-        ><a href="README.md">Задание ↗</a>
+        <span class="tag">ИнфоДон / Практика 03</span>
+        <a href="README.md">Задание ↗</a>
       </header>
       <h1>Правки по скриншоту</h1>
-      <p>
-        Заказчик просит подвинуть кнопку. Где именно он оставил правку и как
-        передать её разработчику?
-      </p>
-      <section class="box">
-        <h2>Скриншот для работы</h2>
-        <p>
-          Найдите на картинке «Смотреть коллекцию» и «Из мастерской». Это две
-          контрольные точки для вашей версии инструмента.
-        </p>
-        <img
-          src="assets/workshop.png"
-          width="1120"
-          height="640"
-          alt="Учебный сайт мастерской «Полка»: кнопка под заголовком слева, раздел «Из мастерской» внизу"
-        />
-        <p class="note">
-          <a href="assets/workshop.png">Открыть исходный PNG</a> · 1120 × 640 px
-        </p>
+      <p>Загрузите картинку, нажмите на нужное место и опишите правку.</p>
+
+      <div class="toolbar">
+        <label class="button">Загрузить скриншот
+          <input id="image-input" type="file" accept="image/png,image/jpeg" />
+        </label>
+        <label class="button secondary">Открыть файл правок
+          <input id="project-input" type="file" accept=".json,application/json" />
+        </label>
+        <button id="save-file" class="button secondary" type="button" disabled>Скачать файл правок</button>
+      </div>
+      <p id="message" class="note" role="status"></p>
+
+      <section id="workspace" class="box" hidden>
+        <p class="note">Нажмите на картинку, чтобы поставить метку.</p>
+        <div id="stage" class="stage">
+          <img id="shot" alt="Скриншот с метками правок" />
+          <div id="pins"></div>
+        </div>
+        <form id="draft" hidden>
+          <label for="draft-text">Что исправить в точке <b id="draft-number"></b>?</label>
+          <textarea id="draft-text" rows="3" required></textarea>
+          <button class="button">Добавить правку</button>
+          <button id="cancel" class="button secondary" type="button">Отмена</button>
+        </form>
+        <h2 id="summary">Правки</h2>
+        <ul id="list"></ul>
       </section>
-      <p class="note">
-        Материалы готовы. Теперь ваша очередь: выберите, как будет устроен
-        интерфейс, и пройдите сценарии из README.
-      </p>
     </main>
+    <script src="app.js"></script>
   </body>
 </html>
